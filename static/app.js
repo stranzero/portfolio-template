@@ -6,6 +6,7 @@ function startTyping(element, lines) {
   let direction = -1;
 
   const step = () => {
+    if (!element.isConnected) return;
     length += direction;
     element.textContent = lines[line].slice(0, length);
 
@@ -89,12 +90,104 @@ function enableCopy(button) {
   });
 }
 
-const typed = document.getElementById("tw");
-if (typed && !reducedMotion) {
-  startTyping(typed, typed.dataset.lines.split("|"));
+function setUpContent() {
+  const typed = document.getElementById("tw");
+  if (typed && !reducedMotion)
+    startTyping(typed, typed.dataset.lines.split("|"));
+
+  const copyButton = document.getElementById("copy");
+  if (copyButton) enableCopy(copyButton);
 }
 
-startDots(document.getElementById("grid"));
+const pages = new Map();
 
-const copyButton = document.getElementById("copy");
-if (copyButton) enableCopy(copyButton);
+function loadPage(path) {
+  if (!pages.has(path)) {
+    const request = fetch(path).then((response) => {
+      if (!response.ok) throw new Error(response.status);
+      return response.text();
+    });
+    request.catch(() => pages.delete(path));
+    pages.set(path, request);
+  }
+  return pages.get(path);
+}
+
+function internalPath(link) {
+  if (!link || link.origin !== location.origin || link.hash || link.target)
+    return null;
+  return link.pathname;
+}
+
+function loadLinkedPages() {
+  document.querySelectorAll("a[href]").forEach((link) => {
+    const path = internalPath(link);
+    if (path) loadPage(path).catch(() => {});
+  });
+}
+
+function showPage(html, scrollPosition) {
+  const next = new DOMParser().parseFromString(html, "text/html");
+  document.title = next.title;
+  document.querySelector(".wrap").className =
+    next.querySelector(".wrap").className;
+  document
+    .querySelector("nav")
+    .replaceWith(document.adoptNode(next.querySelector("nav")));
+  document
+    .querySelector("main")
+    .replaceWith(document.adoptNode(next.querySelector("main")));
+  scrollTo(0, scrollPosition);
+  setUpContent();
+  loadLinkedPages();
+}
+
+let navigation = 0;
+
+async function goTo(path, scrollPosition, isNew) {
+  const current = ++navigation;
+  try {
+    const html = await loadPage(path);
+    if (current !== navigation) return;
+    if (isNew) history.pushState({ scroll: 0 }, "", path);
+    showPage(html, scrollPosition);
+    if (isNew) {
+      const main = document.querySelector("main");
+      main.tabIndex = -1;
+      main.focus({ preventScroll: true });
+    }
+  } catch {
+    location.assign(path);
+  }
+}
+
+document.addEventListener("click", (event) => {
+  if (
+    event.defaultPrevented ||
+    event.button ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  )
+    return;
+  const path = internalPath(event.target.closest("a[href]"));
+  if (!path) return;
+  event.preventDefault();
+  if (path === location.pathname) {
+    scrollTo(0, 0);
+    return;
+  }
+  history.replaceState({ scroll: scrollY }, "");
+  goTo(path, 0, true);
+});
+
+addEventListener("popstate", (event) => {
+  goTo(location.pathname, event.state?.scroll ?? 0, false);
+});
+
+history.scrollRestoration = "manual";
+startDots(document.getElementById("grid"));
+setUpContent();
+if (document.readyState === "complete") loadLinkedPages();
+else addEventListener("load", loadLinkedPages);

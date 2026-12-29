@@ -4,9 +4,6 @@
   font-weight: 100 900;
   font-display: swap;
 }
-@view-transition {
-  navigation: auto;
-}
 :root {
   color-scheme: dark;
   --bg: #101114;
@@ -57,7 +54,6 @@ body {
 }
 .side {
   padding: 18px;
-  view-transition-name: side;
 }
 .who {
   display: flex;
@@ -204,7 +200,6 @@ nav {
   border-top: 1px solid var(--line);
   padding: 0 max(12px, env(safe-area-inset-right, 0px))
     env(safe-area-inset-bottom, 0px) max(12px, env(safe-area-inset-left, 0px));
-  view-transition-name: nav;
 }
 nav a {
   flex: 1;
@@ -634,9 +629,12 @@ a.proj:hover {
   .proj {
     transition: none;
   }
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
-  }
+}
+main:focus {
+  outline: none;
+}
+nav a,
+.proj,
+.btn {
+  touch-action: manipulation;
 }

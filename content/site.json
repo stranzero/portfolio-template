@@ -1,0 +1,104 @@
+{
+  "name": "Your Name",
+  "initials": "YN",
+  "role": "Developer",
+  "url": "https://example.com",
+  "email": "hello@example.com",
+  "location": "Your town",
+  "availability": "Open to new projects",
+  "links": [
+    {
+      "name": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/example"
+    },
+    {
+      "name": "LinkedIn",
+      "icon": "linkedin",
+      "url": "https://www.linkedin.com/in/example"
+    }
+  ],
+  "greeting": "Hi, I’m Your Name",
+  "tagline": "I build websites and apps",
+  "typing": [
+    "I build websites",
+    "I build apps",
+    "I build whatever you need"
+  ],
+  "intro": "Two sentences about you. Say what you make and what you enjoy about it.",
+  "projects_intro": "Things I’ve designed and built.",
+  "contact_intro": "Tell people what to send you and what happens next.",
+  "contact_checklist": [
+    "What you want to build",
+    "Who it’s for",
+    "Any date you’re working towards"
+  ],
+  "services": [
+    {
+      "icon": "browser",
+      "name": "Service one",
+      "text": "Describe something you offer in one sentence."
+    },
+    {
+      "icon": "phone",
+      "name": "Service two",
+      "text": "Describe something you offer in one sentence."
+    },
+    {
+      "icon": "code",
+      "name": "Service three",
+      "text": "Describe something you offer in one sentence."
+    },
+    {
+      "icon": "server",
+      "name": "Service four",
+      "text": "Describe something you offer in one sentence."
+    }
+  ],
+  "skills": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "Python"
+  ],
+  "more": [
+    {
+      "name": "Smaller project",
+      "image": "small-1.svg",
+      "alt": "Describe this picture",
+      "text": "A line or two about something that doesn’t need its own page."
+    },
+    {
+      "name": "Another smaller project",
+      "image": "small-2.svg",
+      "alt": "Describe this picture",
+      "text": "A line or two about something that doesn’t need its own page."
+    }
+  ],
+  "pages": [
+    {
+      "slug": "index",
+      "title": "Your Name | Developer",
+      "description": "One sentence that describes you in search results.",
+      "section": "About"
+    },
+    {
+      "slug": "projects",
+      "title": "Projects | Your Name",
+      "description": "One sentence that describes your projects.",
+      "section": "Projects"
+    },
+    {
+      "slug": "contact",
+      "title": "Contact | Your Name",
+      "description": "Get in touch with Your Name.",
+      "section": "Contact"
+    },
+    {
+      "slug": "404",
+      "title": "Page not found | Your Name",
+      "description": "This page doesn’t exist.",
+      "section": ""
+    }
+  ]
+}

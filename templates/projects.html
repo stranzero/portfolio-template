@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "macros.html" import project_card %}
+{% block content %}
+<section>
+  <h1>Projects</h1>
+  <p class="lead">{{ site.projects_intro }}</p>
+</section>
+<section>
+  <div class="work">{% for project in projects %}{{ project_card(project) }}{% endfor %}</div>
+</section>
+<section>
+  <h2>Other things I’ve made</h2>
+  <div class="work">
+    {% for item in site.more %}
+    <article class="proj">
+      <img class="cover" src="/img/{{ item.image }}" width="1200" height="750" alt="{{ item.alt }}" loading="lazy">
+      <div class="txt">
+        <h3>{{ item.name }}</h3>
+        <p>{{ item.text }}</p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

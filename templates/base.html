@@ -1,0 +1,53 @@
+{% from "macros.html" import icon %}
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}">
+  <link rel="canonical" href="{{ site.url }}{{ path }}">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#101114">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/colours.css">
+</head>
+<body>
+<canvas id="grid" aria-hidden="true"></canvas>
+<div class="wrap{% if path != "/" %} inner{% endif %}">
+  <aside class="card side">
+    <a class="who" href="/">
+      <span class="av" aria-hidden="true">{{ site.initials }}</span>
+      <span><b>{{ site.name }}</b><span>{{ site.role }}</span></span>
+    </a>
+    <ul class="facts">
+      <li><span class="ic">{{ icon("mail") }}</span><div><small>Email</small><a href="mailto:{{ site.email }}">{{ site.email }}</a></div></li>
+      <li><span class="ic">{{ icon("pin") }}</span><div><small>Based</small><p>{{ site.location }}</p></div></li>
+      <li><span class="ic">{{ icon("check") }}</span><div><small>Availability</small><p>{{ site.availability }}</p></div></li>
+    </ul>
+    {% if site.links %}
+    <div class="links">
+      {% for link in site.links %}
+      <a href="{{ link.url }}" rel="me">{{ icon(link.icon) }}{{ link.name }}</a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </aside>
+  <div class="card panel">
+    <nav aria-label="Main">
+      {% for href, label, name in [("/", "About", "person"), ("/projects", "Projects", "grid"), ("/contact", "Contact", "mail")] %}
+      <a href="{{ href }}"{% if section == label %} aria-current="page"{% endif %}>{{ icon(name) }}{{ label }}</a>
+      {% endfor %}
+    </nav>
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+<script src="/app.js" defer></script>
+</body>
+</html>

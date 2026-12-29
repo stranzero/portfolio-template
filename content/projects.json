@@ -1,0 +1,108 @@
+[
+  {
+    "slug": "example-website",
+    "name": "Example Website",
+    "summary": "A website for a made-up café.",
+    "colour": "#1b3d60",
+    "lead": "One sentence on what Example Website is and who it helps.",
+    "type": "Website",
+    "built_with": "HTML, CSS, JavaScript",
+    "status": "Live",
+    "full_width": false,
+    "sample_data": true,
+    "hero": {
+      "image": "website-wide.svg",
+      "alt": "Example Website on a computer"
+    },
+    "screens": [
+      {
+        "image": "website-1.svg",
+        "alt": "Describe screen 1 of Example Website"
+      },
+      {
+        "image": "website-2.svg",
+        "alt": "Describe screen 2 of Example Website"
+      }
+    ],
+    "features": [
+      "The main thing it does for people.",
+      "Something that makes it quicker or easier.",
+      "A detail you’re proud of."
+    ],
+    "details": [
+      "Explain how it works in plain words, and which part you built.",
+      "Mention one hard problem and how you solved it."
+    ]
+  },
+  {
+    "slug": "example-app",
+    "name": "Example App",
+    "summary": "A phone app for keeping track of houseplants.",
+    "colour": "#17493e",
+    "lead": "One sentence on what Example App is and who it helps.",
+    "type": "Mobile app",
+    "built_with": "React Native, TypeScript",
+    "status": "Live",
+    "full_width": false,
+    "sample_data": true,
+    "hero": null,
+    "screens": [
+      {
+        "image": "app-1.svg",
+        "alt": "Describe screen 1 of Example App"
+      },
+      {
+        "image": "app-2.svg",
+        "alt": "Describe screen 2 of Example App"
+      },
+      {
+        "image": "app-3.svg",
+        "alt": "Describe screen 3 of Example App"
+      }
+    ],
+    "features": [
+      "The main thing it does for people.",
+      "Something that makes it quicker or easier.",
+      "A detail you’re proud of."
+    ],
+    "details": [
+      "Explain how it works in plain words, and which part you built.",
+      "Mention one hard problem and how you solved it."
+    ]
+  },
+  {
+    "slug": "example-dashboard",
+    "name": "Example Dashboard",
+    "summary": "A page of charts for a small team.",
+    "colour": "#482c50",
+    "lead": "One sentence on what Example Dashboard is and who it helps.",
+    "type": "Web app",
+    "built_with": "Python, PostgreSQL",
+    "status": "Live",
+    "full_width": true,
+    "sample_data": true,
+    "hero": {
+      "image": "dashboard-wide.svg",
+      "alt": "Example Dashboard on a computer"
+    },
+    "screens": [
+      {
+        "image": "dashboard-1.svg",
+        "alt": "Describe screen 1 of Example Dashboard"
+      },
+      {
+        "image": "dashboard-2.svg",
+        "alt": "Describe screen 2 of Example Dashboard"
+      }
+    ],
+    "features": [
+      "The main thing it does for people.",
+      "Something that makes it quicker or easier.",
+      "A detail you’re proud of."
+    ],
+    "details": [
+      "Explain how it works in plain words, and which part you built.",
+      "Mention one hard problem and how you solved it."
+    ]
+  }
+]

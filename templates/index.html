@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon, project_card %}
+{% block content %}
+<section>
+  <h1>{{ site.greeting }}</h1>
+  <p class="type" aria-label="{{ site.tagline }}"><span id="tw" aria-hidden="true" data-lines="{{ site.typing | join('|') }}">{{ site.typing[0] }}</span><i aria-hidden="true"></i></p>
+  <p class="lead">{{ site.intro }}</p>
+</section>
+<section>
+  <h2>What I do</h2>
+  <div class="jobs">
+    {% for service in site.services %}
+    <div class="job">{{ icon(service.icon) }}<div><h3>{{ service.name }}</h3><p>{{ service.text }}</p></div></div>
+    {% endfor %}
+  </div>
+</section>
+<section>
+  <div class="hd"><h2>Recent work</h2><a href="/projects">All projects</a></div>
+  <div class="work">{% for project in projects[:2] %}{{ project_card(project) }}{% endfor %}</div>
+</section>
+<section>
+  <h2>What I work with</h2>
+  <ul class="chips">{% for skill in site.skills %}<li>{{ skill }}</li>{% endfor %}</ul>
+</section>
+<section>
+  <h2>Got something in mind?</h2>
+  <div class="go"><a class="btn p" href="/contact">Get in touch</a></div>
+</section>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon, screen, wide_screen %}
+{% block content %}
+<section>
+  <a class="back" href="/projects">{{ icon("left") }}All projects</a>
+  <h1>{{ project.name }}</h1>
+  <p class="lead">{{ project.lead }}</p>
+</section>
+<dl class="meta">
+  <div><dt>Type</dt><dd>{{ project.type }}</dd></div>
+  <div><dt>Built with</dt><dd>{{ project.built_with }}</dd></div>
+  <div><dt>Status</dt><dd>{{ project.status }}</dd></div>
+</dl>
+{% if project.hero %}
+<section>{{ wide_screen(project.hero.image, project.hero.alt) }}</section>
+{% endif %}
+<section>
+  <div class="shots{% if project.screens | length == 2 %} two{% endif %}" tabindex="0" role="group" aria-label="Screens from {{ project.name }}">
+    {% for item in project.screens %}{{ screen(item.image, item.alt) }}{% endfor %}
+  </div>
+  {% if project.sample_data %}<p class="note">Shown with sample data.</p>{% endif %}
+</section>
+<div class="prose">
+  <section>
+    <h2>What it does</h2>
+    <ul>{% for feature in project.features %}<li>{{ feature }}</li>{% endfor %}</ul>
+  </section>
+  <section>
+    <h2>How it works</h2>
+    {% for paragraph in project.details %}<p>{{ paragraph }}</p>{% endfor %}
+  </section>
+</div>
+<a class="next" href="/{{ next.slug }}"><span><small>Next project</small>{{ next.name }}</span>{{ icon("right") }}</a>
+{% endblock %}

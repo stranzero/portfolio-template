@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<section>
+  <h1>Get in touch</h1>
+  <p class="lead">{{ site.contact_intro }}</p>
+</section>
+<section><a class="addr" href="mailto:{{ site.email }}">{{ site.email }}</a></section>
+<div class="go">
+  <a class="btn p" href="mailto:{{ site.email }}">Email me</a>
+  <button class="btn" id="copy" type="button" data-email="{{ site.email }}">Copy email address</button>
+</div>
+<section class="prose">
+  <div>
+    <h2>Useful to include</h2>
+    <ul>{% for item in site.contact_checklist %}<li>{{ item }}</li>{% endfor %}</ul>
+  </div>
+</section>
+{% endblock %}
